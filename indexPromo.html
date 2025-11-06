@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tus Fotos Están Matando Tus Ventas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .alert-badge {
+            background: #ff4757;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .problems {
+            background: #f8f9fa;
+            padding: 60px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            color: #2d3436;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .problem-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .problem-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .problem-card h3 {
+            color: #ff4757;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .truth-bomb {
+            background: linear-gradient(135deg, #ff4757 0%, #ff6348 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(255, 71, 87, 0.3);
+        }
+
+        .solution {
+            background: white;
+            padding: 60px 20px;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: scale(1.05);
+        }
+
+        .service-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .promo {
+            background: linear-gradient(135deg, #ffa502 0%, #ff6348 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo::before {
+            content: '🔥';
+            position: absolute;
+            font-size: 20em;
+            opacity: 0.1;
+            top: -50px;
+            right: -50px;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .promo-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .promo h2 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .promo-badge {
+            background: white;
+            color: #ff6348;
+            padding: 15px 40px;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .cta-section {
+            background: #2d3436;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .cta-button {
+            background: #25D366;
+            color: white;
+            padding: 25px 60px;
+            font-size: 1.5em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .cta-button:hover {
+            background: #128C7E;
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            width: 70px;
+            height: 70px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+
+        .urgency {
+            background: #ff4757;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .subtitle {
+                font-size: 1.2em;
+            }
+            
+            .section-title {
+                font-size: 1.8em;
+            }
+            
+            .promo h2 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-content">
+            <div class="alert-badge">🛑 ALERTA DE VENTAS 🛑</div>
+            <h1>TUS FOTOS ESTÁN MATANDO TUS VENTAS</h1>
+            <p class="subtitle">Mientras subes fotos mediocres, tu competencia está cerrando ventas</p>
+        </div>
+    </div>
+
+    <div class="problems">
+        <div class="container">
+            <h2 class="section-title">¿Te suena familiar?</h2>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">📱</div>
+                    <h3>Fotos con celular</h3>
+                    <p>Imágenes borrosas, pixeladas y sin profesionalismo</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">💔</div>
+                    <h3>Productos que se ven baratos</h3>
+                    <p>Aunque tu producto sea premium, nadie lo percibe así</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">🚪</div>
+                    <h3>Clientes que se van</h3>
+                    <p>Entran a tu página... y salen sin comprar</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">😰</div>
+                    <h3>Imagen de aficionado</h3>
+                    <p>Tu web y redes gritan "NO SOY PROFESIONAL"</p>
+                </div>
+            </div>
+
+            <div class="truth-bomb">
+                💣 LA VERDAD DUELE:<br>
+                No es que tu producto sea malo.<br>
+                Es que tus fotos hacen que PAREZCA malo.
+            </div>
+        </div>
+    </div>
+
+    <div class="solution">
+        <div class="container">
+            <h2 class="section-title">✨ TRANSFORMAMOS TU IMAGEN ✨</h2>
+            <p style="text-align: center; font-size: 1.3em; margin-bottom: 20px;">
+                Convertimos tus imágenes mediocres en contenido que VENDE
+            </p>
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-icon">📸</div>
+                    <h3>Productos Premium</h3>
+                    <p>Fotografía profesional que muestra la calidad real de lo que vendes</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💻</div>
+                    <h3>Páginas Web Impactantes</h3>
+                    <p>Diseño visual que transmite confianza y profesionalismo</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📱</div>
+                    <h3>Apps que Enamoran</h3>
+                    <p>Interfaces y gráficos que convierten usuarios en clientes fieles</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎯</div>
+                    <h3>Comerciales que Venden</h3>
+                    <p>Contenido visual optimizado para convertir visitantes en compradores</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="promo">
+        <div class="promo-content">
+            <h2>🔥 ¡ADELANTAMOS EL BUEN FIN! 🔥</h2>
+            <div class="promo-badge">REBAJAS ESPECIALES</div>
+            <p style="font-size: 1.5em; margin-top: 20px;">
+                Por tiempo limitado - No dejes que otro cliente se vaya<br>
+                porque tus fotos no dan confianza
+            </p>
+        </div>
+    </div>
+
+    <div class="urgency">
+        ⏰ OFERTA LIMITADA - Los primeros 10 clientes reciben un descuento adicional
+    </div>
+
+    <div class="cta-section">
+        <h2 style="font-size: 2.5em; margin-bottom: 30px;">
+            Tu negocio merece verse tan profesional como realmente es
+        </h2>
+        <p style="font-size: 1.3em; margin-bottom: 40px;">
+            No esperes más. Cada día sin imágenes profesionales es dinero perdido.
+        </p>
+        <a href="https://wa.me/5217776154575?text=Hola!%20Quiero%20información%20sobre%20la%20mejora%20de%20imágenes%20para%20mi%20negocio%20%F0%9F%93%B8" class="cta-button">
+            💬 QUIERO MI COTIZACIÓN DEL BUEN FIN
+        </a>
+    </div>
+
+    <a href="https://wa.me/5217776154575?text=Hola!%20Quiero%20información%20sobre%20la%20mejora%20de%20imágenes%20para%20mi%20negocio%20%F0%9F%93%B8" class="whatsapp-float" target="_blank">
+        💚
+    </a>
+</body>
+</html>
